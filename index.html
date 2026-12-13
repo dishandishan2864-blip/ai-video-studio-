@@ -34,7 +34,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <p class="note">The preview stays in this browser tab; the photo is not uploaded to GitHub.</p></section>
 <section class="card"><h2>2. Create your video plan</h2>
 <label>Creative style</label><select id="style"><option>Elegant luxury</option><option>Friendly and relatable</option><option>Festive and colourful</option><option>Minimal and premium</option></select>
-<div class="actions"><button onclick="makeAd(60)">Make 60-second saree ad</button><button class="secondary" onclick="makeAd(30)">Make 30-second affiliate video</button></div>
+<div class="actions"><button onclick="makeAd(60)">Make 60-second saree ad</button><button class="secondary" onclick="makeAd(30)">Make 30-second affiliate video</button><button class="secondary" onclick="makeAd(60,'extra')">Make 60-second extra / retry video plan</button></div>
 <div id="output" aria-live="polite"><p>Your script and scene-by-scene plan will appear here.</p></div>
 <div class="actions"><button class="secondary" onclick="downloadPlan()">Download script</button><button class="secondary" onclick="copyPlan()">Copy script</button></div>
 </section>
@@ -52,9 +52,16 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 let currentPlan='';
 const $=id=>document.getElementById(id);
 $('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview').src=u;$('preview').style.display='block'});
-function makeAd(seconds){
+function makeAd(seconds,kind=''){
  const name=$('name').value.trim()||'this beautiful saree',price=$('price').value.trim(),details=$('details').value.trim()||'its graceful details',offer=$('offer').value.trim(),style=$('style').value;
- const scenes=seconds===60?[
+ const scenes=kind==='extra'?[
+ ['0–8s','Fresh opening','Create a different opening using a genuine close-up of the real saree.'],
+ ['8–18s','Alternate full reveal','Show the complete saree from a new camera angle in natural light.'],
+ ['18–30s','Detail correction','Recheck and show the real fabric, colour, border and pattern clearly: '+details+'.'],
+ ['30–42s','Styling variation','Show a second drape or styling idea without changing the product appearance.'],
+ ['42–52s','Offer and information',''+(price?'Display the confirmed price: '+price+'. ':'')+(offer||'Invite viewers to ask for preorder details')+'.'],
+ ['52–60s','Final review and CTA','Use the clearest product shot and a truthful call to action. Correct any inaccurate text before publishing.']
+ ]:seconds===60?[
  ['0–5s','Opening hook','Begin with a close-up reveal. On-screen text: “A little elegance for your wardrobe.”'],
  ['5–15s','Full product reveal','Show the entire saree in natural light. Narration: “Meet '+name+', a graceful addition to your collection.”'],
  ['15–25s','Fabric and design','Show close-ups of the border, texture and pattern. Verified details: '+details+'.'],
@@ -69,7 +76,7 @@ function makeAd(seconds){
  ['25–30s','Call to action','“Tap the link or message us to learn more.” Disclose the affiliate relationship clearly when applicable.']
  ];
  currentPlan=style+' · '+seconds+'-second video plan\nProduct: '+name+'\n'+(price?'Price: '+price+'\n':'')+'Details: '+details+'\nOffer: '+offer+'\n\n'+scenes.map(s=>s[0]+' | '+s[1]+'\n'+s[2]).join('\n\n');
- $('output').innerHTML='<h3>'+seconds+'-second '+(seconds===60?'saree advertisement':'affiliate promotion')+'</h3><span class="pill">'+style+'</span>'+scenes.map(s=>'<div class="scene"><b>'+s[0]+' · '+s[1]+'</b><p>'+s[2]+'</p></div>').join('');
+ $('output').innerHTML='<h3>'+seconds+'-second '+(kind==='extra'?'extra / retry video plan':seconds===60?'saree advertisement':'affiliate promotion')+'</h3><span class="pill">'+style+'</span>'+scenes.map(s=>'<div class="scene"><b>'+s[0]+' · '+s[1]+'</b><p>'+s[2]+'</p></div>').join('');
 }
 function downloadPlan(){if(!currentPlan){alert('Create a video plan first.');return}const a=document.createElement('a');const u=URL.createObjectURL(new Blob([currentPlan],{type:'text/plain'}));a.href=u;a.download='saree-video-plan.txt';a.click();URL.revokeObjectURL(u)}
 async function copyPlan(){if(!currentPlan){alert('Create a video plan first.');return}try{await navigator.clipboard.writeText(currentPlan);alert('Copied!')}catch(e){alert('Copy is unavailable here. Use Download instead.')}}
