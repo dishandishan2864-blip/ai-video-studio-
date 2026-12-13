@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#21151d">
 <title>Saree AI Studio</title>
+<link rel="manifest" href="./manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Saree Studio">
 <style>
 :root{color-scheme:dark;--bg:#120f13;--panel:#211a22;--panel2:#2b222d;--ink:#fff8f2;--muted:#c8b8c2;--gold:#e8bd78;--pink:#e58da9;--line:#493746}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#171019,#100e12 65%);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -72,4 +73,5 @@ function makeAd(seconds){
 }
 function downloadPlan(){if(!currentPlan){alert('Create a video plan first.');return}const a=document.createElement('a');const u=URL.createObjectURL(new Blob([currentPlan],{type:'text/plain'}));a.href=u;a.download='saree-video-plan.txt';a.click();URL.revokeObjectURL(u)}
 async function copyPlan(){if(!currentPlan){alert('Create a video plan first.');return}try{await navigator.clipboard.writeText(currentPlan);alert('Copied!')}catch(e){alert('Copy is unavailable here. Use Download instead.')}}
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
