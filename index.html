@@ -1,1 +1,75 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21151d">
+<title>Saree AI Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#120f13;--panel:#211a22;--panel2:#2b222d;--ink:#fff8f2;--muted:#c8b8c2;--gold:#e8bd78;--pink:#e58da9;--line:#493746}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#171019,#100e12 65%);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:25px 18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,#291b29,#1b141d)}
+header small{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-weight:700}h1{margin:7px 0 4px;font-size:29px}p{color:var(--muted);line-height:1.5;margin:6px 0}
+main{max-width:900px;margin:auto;padding:16px;display:grid;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px}
+h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,textarea,select{width:100%;background:#140f16;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}textarea{min-height:84px;resize:vertical}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--gold);color:#261820;font-weight:750;font-size:15px;cursor:pointer;margin:10px 6px 0 0}.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+#preview{width:100%;max-height:340px;object-fit:contain;background:#0c090d;border-radius:12px;margin-top:10px;display:none}
+.actions{display:flex;flex-wrap:wrap;gap:6px}.scene{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#19131b}.scene b{color:var(--gold)}.note{font-size:13px}.pill{display:inline-block;color:var(--gold);border:1px solid #72573d;border-radius:99px;padding:4px 9px;font-size:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:#19131b;border:1px solid var(--line);padding:13px;border-radius:12px}.kpi strong{display:block;color:var(--gold);font-size:22px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head>
+<body>
+<header><small>Your personal content workspace</small><h1>✨ Saree AI Studio</h1><p>Plan beautiful, honest product ads for your saree preorder and affiliate business.</p></header>
+<main>
+<section class="card">
+<div class="kpis"><div class="kpi"><strong>60 sec</strong><span> Saree advertisement plan</span></div><div class="kpi"><strong>30 sec</strong><span> Affiliate promotion plan</span></div></div>
+</section>
+<section class="card"><h2>1. Add your real product</h2>
+<div class="grid"><div><label>Product name</label><input id="name" placeholder="e.g. Soft silk saree"></div><div><label>Price (optional)</label><input id="price" placeholder="e.g. LKR 5,500"></div></div>
+<label>Colour, fabric and design details</label><textarea id="details" placeholder="Describe the actual product: colour, border, pattern, fabric, blouse piece..."></textarea>
+<label>Offer / preorder details</label><input id="offer" placeholder="e.g. Preorder open · islandwide delivery">
+<label>Upload a real product photo</label><input id="photo" type="file" accept="image/*"><img id="preview" alt="Your product preview">
+<p class="note">The preview stays in this browser tab; the photo is not uploaded to GitHub.</p></section>
+<section class="card"><h2>2. Create your video plan</h2>
+<label>Creative style</label><select id="style"><option>Elegant luxury</option><option>Friendly and relatable</option><option>Festive and colourful</option><option>Minimal and premium</option></select>
+<div class="actions"><button onclick="makeAd(60)">Make 60-second saree ad</button><button class="secondary" onclick="makeAd(30)">Make 30-second affiliate video</button></div>
+<div id="output" aria-live="polite"><p>Your script and scene-by-scene plan will appear here.</p></div>
+<div class="actions"><button class="secondary" onclick="downloadPlan()">Download script</button><button class="secondary" onclick="copyPlan()">Copy script</button></div>
+</section>
+<section class="card"><h2>3. Daily production checklist</h2>
+<p>☐ Check every colour, pattern and product claim against the real photo.</p>
+<p>☐ Generate or record short product clips using an available video tool.</p>
+<p>☐ Assemble clips, captions and licensed music in a video editor.</p>
+<p>☐ Check price, preorder timeline, delivery and refund terms.</p>
+<p>☐ Export vertical 9:16 video and review before posting.</p>
+<p class="note">This first version creates scripts and storyboards. It does not yet generate or export AI video. A video-generation provider must be connected and its free usage limits tested before promising 90 seconds per day.</p>
+</section>
+<section class="card"><h2>What comes next</h2><p>Next we can test free image-to-video services, choose one that accepts your actual product photos, and add it here if its terms and access allow it. No paid credits will be used without your approval.</p></section>
+</main><footer>Saree AI Studio · First working prototype</footer>
+<script>
+let currentPlan='';
+const $=id=>document.getElementById(id);
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview').src=u;$('preview').style.display='block'});
+function makeAd(seconds){
+ const name=$('name').value.trim()||'this beautiful saree',price=$('price').value.trim(),details=$('details').value.trim()||'its graceful details',offer=$('offer').value.trim(),style=$('style').value;
+ const scenes=seconds===60?[
+ ['0–5s','Opening hook','Begin with a close-up reveal. On-screen text: “A little elegance for your wardrobe.”'],
+ ['5–15s','Full product reveal','Show the entire saree in natural light. Narration: “Meet '+name+', a graceful addition to your collection.”'],
+ ['15–25s','Fabric and design','Show close-ups of the border, texture and pattern. Verified details: '+details+'.'],
+ ['25–38s','Drape and styling','Show the pallu, drape and blouse pairing. Keep the actual product colour accurate.'],
+ ['38–50s','Price and preorder',''+(price?'Display price: '+price+'. ':'')+(offer||'Invite viewers to message for preorder details')+'.'],
+ ['50–60s','Call to action','“Message us to ask questions or reserve yours.” Only claim limited stock if it is genuinely limited.']
+ ]:[
+ ['0–3s','Hook','“Looking for an elegant saree?” Show the strongest real-product close-up.'],
+ ['3–10s','Product reveal','Show '+name+' in full, in natural light.'],
+ ['10–19s','Why notice it','Highlight verified details: '+details+'.'],
+ ['19–25s','Offer',''+(price?'Price: '+price+'. ':'')+(offer||'Ask us for preorder information')+'.'],
+ ['25–30s','Call to action','“Tap the link or message us to learn more.” Disclose the affiliate relationship clearly when applicable.']
+ ];
+ currentPlan=style+' · '+seconds+'-second video plan\nProduct: '+name+'\n'+(price?'Price: '+price+'\n':'')+'Details: '+details+'\nOffer: '+offer+'\n\n'+scenes.map(s=>s[0]+' | '+s[1]+'\n'+s[2]).join('\n\n');
+ $('output').innerHTML='<h3>'+seconds+'-second '+(seconds===60?'saree advertisement':'affiliate promotion')+'</h3><span class="pill">'+style+'</span>'+scenes.map(s=>'<div class="scene"><b>'+s[0]+' · '+s[1]+'</b><p>'+s[2]+'</p></div>').join('');
+}
+function downloadPlan(){if(!currentPlan){alert('Create a video plan first.');return}const a=document.createElement('a');const u=URL.createObjectURL(new Blob([currentPlan],{type:'text/plain'}));a.href=u;a.download='saree-video-plan.txt';a.click();URL.revokeObjectURL(u)}
+async function copyPlan(){if(!currentPlan){alert('Create a video plan first.');return}try{await navigator.clipboard.writeText(currentPlan);alert('Copied!')}catch(e){alert('Copy is unavailable here. Use Download instead.')}}
+</script></body></html>
