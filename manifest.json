@@ -1,0 +1,11 @@
+{
+  "name": "Saree AI Studio",
+  "short_name": "Saree Studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120f13",
+  "theme_color": "#21151d",
+  "description": "Personal saree advertising and affiliate video planning studio",
+  "icons": []
+}
